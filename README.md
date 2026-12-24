@@ -22,6 +22,12 @@
   <img src="assets/how-it-works.svg" width="860" alt="Share, Hoard, Keep">
 </p>
 
+## 🆕 What's new in v1.1.0
+
+- **X (Twitter) downloads fixed.** Hoard now saves X's direct MP4 file instead of the split HLS streams that failed on Android.
+- **TikTok without a login.** TikTok was removed from Accounts. Public TikTok videos download with no cookies or session.
+- **Smaller download.** The APK is arm64-v8a only, about 70 MB, and installs on nearly every current phone.
+
 ## ✨ Why Hoard
 
 You find a video you love, and a week later it's gone, deleted, private or buried. Hoard saves it in
@@ -58,12 +64,16 @@ Bluesky and Streamable, are wired up and depend on what yt-dlp supports at the t
 
 ## 📲 Install
 
-1. Download **`Hoard-v1.0.0-arm64-v8a.apk`** from the [latest release](../../releases/latest). It works on almost every current phone.
+1. Download **`Hoard-v1.1.0-arm64-v8a.apk`** from the [latest release](../../releases/latest). It works on almost every current phone.
 2. Open it and allow installs from your browser or file manager when Android asks.
 3. Play Protect may warn about an unknown app. That's because Hoard isn't on Google Play, and you can install anyway.
 4. Open Hoard once and allow notifications.
 
 Then open any video in Instagram, TikTok, X and so on, tap **Share → Hoard**, and you're done.
+
+> **Updating from v1.0.0:** If Android refuses to install the update ("app not installed" or a signature
+> error), uninstall v1.0.0 once, then install v1.1.0. Your saved videos stay in `Movies/Hoard/` and in your
+> gallery. Later updates will install over v1.1.0 normally.
 
 > **Tip, Android 12+:** official apps beat Hoard when you tap a link. If you want links to open in Hoard,
 > use **Settings → Links** inside Hoard for a shortcut to each app's "Open supported links" switch.
@@ -94,7 +104,7 @@ git clone https://github.com/Md-nexus/Hoard.git
 cd Hoard
 flutter pub get
 flutter analyze
-flutter build apk --release --split-per-abi
+flutter build apk --release --split-per-abi --target-platform android-arm64
 ```
 
 APKs land in `build/app/outputs/flutter-apk/`. Pick `app-arm64-v8a-release.apk` for most phones.
@@ -111,6 +121,19 @@ Downloader apps aren't allowed there. Hoard ships as a direct APK through GitHub
 No. Public videos download without an account. Instagram often asks for a login or rate-limits anonymous
 requests, so there's an optional in-app login for Instagram. TikTok and X work without a login. If you use
 the Instagram login, consider a secondary account, since platforms can flag automated access.
+</details>
+
+<details>
+<summary><b>Why did X fail before?</b></summary>
+X serves each video as a few complete MP4 files plus an HLS ladder. Old builds asked yt-dlp for separate
+best video and audio, which picked the HLS streams and failed on Android. v1.1.0 asks for the best direct
+HTTP MP4, the same file plain <code>yt-dlp</code> downloads.
+</details>
+
+<details>
+<summary><b>Does TikTok need a login?</b></summary>
+No. TikTok videos download without an account. Any old TikTok session saved by an earlier build is deleted
+when v1.1.0 starts.
 </details>
 
 <details>
@@ -136,6 +159,9 @@ so nothing is sent anywhere except to the site you're downloading from.
 - [x] Share-sheet downloads with live notifications
 - [x] Library and in-app player
 - [x] Optional Instagram login
+- [x] X/Twitter downloads without HLS failures
+- [x] TikTok downloads without a login
+- [ ] Smaller native downloader bundle
 - [ ] Live queue status in the app
 - [ ] Queue that survives the app being killed
 - [ ] Smarter retry for rate limits and no-network failures
