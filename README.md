@@ -33,7 +33,7 @@ two taps. No copy-pasting links into sketchy websites, no ads, no accounts, no s
 | 🔔 **Live notifications** | A heads-up when the download starts, a quiet progress bar with thumbnail, file name and uploader, and another heads-up with **Open** and **Share** when it's done. |
 | 🎬 **Real gallery files** | Videos land in `Movies/Hoard/` and show up in your gallery. No storage permission needed. |
 | 🌍 **Works nearly everywhere** | Powered by [yt-dlp](https://github.com/yt-dlp/yt-dlp), which knows over a thousand sites. Links it can't handle get a clear "Unsupported link" notice. |
-| 🔐 **Optional login** | Log in to Instagram or TikTok inside the app for content that needs an account. Cookies are encrypted with the Android Keystore and never leave your phone. |
+| 🔐 **Optional login** | Log in to Instagram inside the app for content that needs an account. Cookies are encrypted with the Android Keystore and never leave your phone. |
 | 📚 **Library and player** | Browse everything you've saved in a grid, then swipe through it in a built-in vertical player. |
 | 📋 **Paste or auto-detect** | Paste a link into the app, or tap the banner when Hoard spots a link you just copied. |
 | 🔄 **Self-updating** | yt-dlp refreshes itself in the background so downloads keep working when sites change. |
@@ -109,8 +109,8 @@ Downloader apps aren't allowed there. Hoard ships as a direct APK through GitHub
 <details>
 <summary><b>Do I need to log in?</b></summary>
 No. Public videos download without an account. Instagram often asks for a login or rate-limits anonymous
-requests, so there's an optional in-app login for Instagram and TikTok. If you use it, consider a secondary
-account, since platforms can flag automated access.
+requests, so there's an optional in-app login for Instagram. TikTok and X work without a login. If you use
+the Instagram login, consider a secondary account, since platforms can flag automated access.
 </details>
 
 <details>
@@ -135,7 +135,7 @@ so nothing is sent anywhere except to the site you're downloading from.
 
 - [x] Share-sheet downloads with live notifications
 - [x] Library and in-app player
-- [x] Optional Instagram and TikTok login
+- [x] Optional Instagram login
 - [ ] Live queue status in the app
 - [ ] Queue that survives the app being killed
 - [ ] Smarter retry for rate limits and no-network failures

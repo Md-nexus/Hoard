@@ -18,7 +18,6 @@ void main() {
           case 'loginStatus':
             return <Object?>[
               {'id': 'instagram', 'label': 'Instagram', 'loggedIn': false},
-              {'id': 'tiktok', 'label': 'TikTok', 'loggedIn': true},
             ];
           default:
             return true;
@@ -79,8 +78,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Instagram'), findsOneWidget);
+    expect(find.text('TikTok'), findsNothing);
     expect(find.text('Log in'), findsOneWidget);
-    expect(find.text('Log out'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
   });

@@ -16,12 +16,6 @@ enum class SocialPlatform(
         "https://www.instagram.com/accounts/login/",
         "https://www.instagram.com", ".instagram.com",
         listOf("instagram.com", "instagr.am"),
-    ),
-    TIKTOK(
-        "tiktok", "TikTok",
-        "https://www.tiktok.com/login",
-        "https://www.tiktok.com", ".tiktok.com",
-        listOf("tiktok.com"),
     );
 
     companion object {

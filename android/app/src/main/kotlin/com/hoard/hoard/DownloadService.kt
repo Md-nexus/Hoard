@@ -98,7 +98,14 @@ class DownloadService : Service() {
 
             val req = YoutubeDLRequest(url).apply {
                 addOption("--no-playlist")
-                addOption("-f", "bv*+ba/b")
+                // X/Twitter serves complete MP4 renditions (video + audio together) plus an HLS
+                // ladder. The generic bv*+ba selector picks the HLS video-only and audio-only
+                // streams there, and that path fails on Android. Prefer a direct HTTP MP4 for X.
+                addOption(
+                    "-f",
+                    if (isTwitter(url)) "best[ext=mp4][protocol^=http]/best"
+                    else "bv*+ba/b",
+                )
                 addOption("--merge-output-format", "mp4")
                 addOption("-o", "${dir.absolutePath}/%(id)s.%(ext)s")
                 addOption("--write-thumbnail")
@@ -213,6 +220,11 @@ class DownloadService : Service() {
     private fun hostOf(url: String): String? =
         runCatching { Uri.parse(url).host?.removePrefix("www.") }.getOrNull()
 
+    private fun isTwitter(url: String): Boolean {
+        val host = runCatching { Uri.parse(url).host?.lowercase() }.getOrNull() ?: return false
+        return TWITTER_HOSTS.any { host == it || host.endsWith(".$it") }
+    }
+
     private fun fail(
         nm: NotificationManagerCompat, id: Int, reason: String, loginPlatform: SocialPlatform?,
     ) {
@@ -309,6 +321,7 @@ class DownloadService : Service() {
         private const val MAX_CONCURRENT = 2
         private const val SUMMARY_ID = 1
         private val THUMB_EXT = setOf("jpg", "jpeg", "png", "webp")
+        private val TWITTER_HOSTS = listOf("x.com", "twitter.com")
         private val PERCENT = Regex("""\[download\]\s+(\d+(?:\.\d+)?)%""")
         // Process-wide so a restarted service never reuses IDs of earlier completion notifications.
         private val ids = AtomicInteger(100)

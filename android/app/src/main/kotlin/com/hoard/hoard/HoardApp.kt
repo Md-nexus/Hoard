@@ -21,6 +21,8 @@ class HoardApp : Application() {
             try {
                 YoutubeDL.getInstance().init(this)
                 FFmpeg.getInstance().init(this)
+                // Older builds stored a TikTok login. It is not needed, so drop any leftover file.
+                java.io.File(filesDir, "cookies_tiktok.enc").delete()
                 initOk = true
                 // Update BEFORE releasing the latch so no download is running on files being replaced.
                 updateIfStale(this)
